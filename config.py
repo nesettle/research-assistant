@@ -28,7 +28,7 @@ LLM_TEMPERATURE = 0.3       # 生成随机性 (0=确定性, 1=更随机)
 LLM_NUM_CTX = 16384          # 上下文窗口大小（qwen3:4b 最大支持 32768）
 LLM_NUM_PREDICT = 4096       # 单次最大输出长度（需小于 num_ctx 减去输入 token 数）
 LLM_KEEP_ALIVE = "30m"       # 模型保持加载时长
-LLM_ALLOW_THINKING = False   # 稳定模式：关闭深度思考，优先保证完整回答
+LLM_ALLOW_THINKING = True    # 开启深度思考，模型会先推理再回答
 LLM_TOP_P = 0.9              # 核采样参数
 LLM_REQUEST_TIMEOUT = 600    # Ollama 单次请求超时（秒），页面问答最多等待约10分钟
 LLM_STABLE_NUM_PREDICT = 4096 # 稳定问答模式的输出上限
