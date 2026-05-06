@@ -16,7 +16,7 @@ from modules.vector_store import VectorStore
 from modules.rag_engine import RAGEngine
 from modules.experiment_planner import ExperimentPlanner
 
-APP_CODE_VERSION = 4
+APP_CODE_VERSION = 5
 
 # ============================================================
 # 页面配置
@@ -274,47 +274,45 @@ elif page == "💬 智能问答":
 
         st.session_state.chat_history.append({"role": "user", "content": prompt})
 
-        # 生成回答
+        # 生成回答（流式）
         with st.chat_message("assistant"):
             rag = get_rag_engine()
+            status_placeholder = st.empty()
+            thinking_expander_placeholder = st.empty()
             message_placeholder = st.empty()
-            sources_placeholder = st.empty()
             full_response = ""
+            full_thinking = ""
             sources = []
             web_results = []
 
             filter_files = selected_papers if selected_papers else None
 
             try:
-                started_at = time.time()
-                if source_mode == "web":
-                    message_placeholder.markdown("*🌐 正在检索网络资料...*")
-                elif source_mode == "both":
-                    message_placeholder.markdown("*📚 正在检索本地论文和网络资料...*")
-                else:
-                    message_placeholder.markdown("*📚 正在检索本地论文...*")
-
-                retrieved = rag.retrieve(
+                for event in rag.chat_stream(
                     question=prompt,
+                    chat_history=st.session_state.chat_history[:-1],
                     source_mode=source_mode,
                     filter_files=filter_files,
-                )
-                sources = retrieved.get("sources", [])
-                web_results = retrieved.get("web_results", [])
-
-                source_count = len(sources) + len(web_results)
-                message_placeholder.markdown(
-                    f"*🤖 检索完成，用时 {time.time() - started_at:.1f}s，找到 {source_count} 条参考资料。正在调用本地模型生成回答...*"
-                )
-                full_response = rag.generate(
-                    question=prompt,
-                    paper_sources=sources,
-                    web_results=web_results,
-                    chat_history=st.session_state.chat_history[:-1],
-                )
-                message_placeholder.markdown(
-                    f"*✅ 模型生成完成，总用时 {time.time() - started_at:.1f}s，正在整理显示...*"
-                )
+                ):
+                    if event["type"] == "status":
+                        status_placeholder.markdown(f"*{event['content']}*")
+                    elif event["type"] == "thinking":
+                        full_thinking += event["content"]
+                        with thinking_expander_placeholder.expander("💭 思考过程", expanded=True):
+                            st.markdown(full_thinking + "▌")
+                        status_placeholder.empty()
+                    elif event["type"] == "token":
+                        full_response += event["content"]
+                        message_placeholder.markdown(full_response + "▌")
+                        if full_thinking:
+                            with thinking_expander_placeholder.expander("💭 思考过程", expanded=False):
+                                st.markdown(full_thinking)
+                        status_placeholder.empty()
+                    elif event["type"] == "done":
+                        if event.get("sources"):
+                            sources = event["sources"]
+                        if event.get("web_results"):
+                            web_results = event["web_results"]
             except Exception as e:
                 if full_response:
                     full_response += f"\n\n[生成中断：{e}]"
@@ -324,11 +322,15 @@ elif page == "💬 智能问答":
             if not full_response:
                 full_response = "没有生成出内容，请再试一次。"
 
+            status_placeholder.empty()
+            if full_thinking:
+                with thinking_expander_placeholder.expander("💭 思考过程", expanded=False):
+                    st.markdown(full_thinking)
             message_placeholder.markdown(full_response)
 
             # 显示引用
             if sources:
-                with sources_placeholder.expander("📎 引用来源"):
+                with st.expander("📎 引用来源"):
                     for src in sources:
                         meta = src["metadata"]
                         st.markdown(
@@ -393,8 +395,11 @@ elif page == "🧪 实验方案生成":
     if st.button("🚀 生成实验方案", type="primary", disabled=not topic):
         planner = get_experiment_planner()
 
+        status_placeholder = st.empty()
+        thinking_placeholder = st.empty()
         plan_container = st.empty()
         full_plan = ""
+        full_thinking = ""
         sources = []
         web_results = []
 
@@ -409,13 +414,24 @@ elif page == "🧪 实验方案生成":
                 filter_files=filter_files,
             ):
                 if event["type"] == "status":
-                    plan_container.markdown(f"*{event['content']}*")
+                    status_placeholder.markdown(f"*{event['content']}*")
+                elif event["type"] == "thinking":
+                    full_thinking += event["content"]
+                    with thinking_placeholder.expander("💭 思考过程", expanded=True):
+                        st.markdown(full_thinking + "▌")
+                    status_placeholder.empty()
                 elif event["type"] == "token":
                     full_plan += event["content"]
                     plan_container.markdown(full_plan + "▌")
+                    if full_thinking:
+                        with thinking_placeholder.expander("💭 思考过程", expanded=False):
+                            st.markdown(full_thinking)
+                    status_placeholder.empty()
                 elif event["type"] == "done":
-                    sources = event.get("sources", [])
-                    web_results = event.get("web_results", [])
+                    if event.get("sources"):
+                        sources = event["sources"]
+                    if event.get("web_results"):
+                        web_results = event["web_results"]
         except Exception as e:
             if full_plan:
                 full_plan += f"\n\n[生成中断：{e}]"
@@ -425,6 +441,10 @@ elif page == "🧪 实验方案生成":
         if not full_plan:
             full_plan = "没有生成出内容，请再试一次。"
 
+        status_placeholder.empty()
+        if full_thinking:
+            with thinking_placeholder.expander("💭 思考过程", expanded=False):
+                st.markdown(full_thinking)
         plan_container.markdown(full_plan)
 
         # 保存方案到 session state
@@ -460,17 +480,26 @@ elif page == "🧪 实验方案生成":
         with col_refine:
             if st.button("🔄 根据意见优化", disabled=not feedback):
                 planner = get_experiment_planner()
+                refine_thinking_placeholder = st.empty()
                 plan_container = st.empty()
                 refined = ""
+                refine_thinking = ""
 
                 try:
                     for event in planner.refine_plan_stream(
                         original_plan=st.session_state.current_plan,
                         feedback=feedback,
                     ):
-                        if event["type"] == "token":
+                        if event["type"] == "thinking":
+                            refine_thinking += event["content"]
+                            with refine_thinking_placeholder.expander("💭 思考过程", expanded=True):
+                                st.markdown(refine_thinking + "▌")
+                        elif event["type"] == "token":
                             refined += event["content"]
                             plan_container.markdown(refined + "▌")
+                            if refine_thinking:
+                                with refine_thinking_placeholder.expander("💭 思考过程", expanded=False):
+                                    st.markdown(refine_thinking)
                         elif event["type"] == "done":
                             pass
                 except Exception as e:
@@ -482,6 +511,9 @@ elif page == "🧪 实验方案生成":
                 if not refined:
                     refined = "没有生成出内容，请再试一次。"
 
+                if refine_thinking:
+                    with refine_thinking_placeholder.expander("💭 思考过程", expanded=False):
+                        st.markdown(refine_thinking)
                 plan_container.markdown(refined)
                 st.session_state.current_plan = refined
 

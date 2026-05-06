@@ -175,11 +175,11 @@ class ExperimentPlanner:
         yield {"type": "status", "content": "🧪 正在设计实验方案..."}
 
         try:
-            content = self.llm.invoke(messages)
-            if content:
-                yield {"type": "token", "content": content}
+            for event in self.llm.invoke_stream(messages):
+                yield event
         except Exception as e:
             yield {"type": "token", "content": f"实验方案生成失败：{e}"}
+            yield {"type": "done"}
 
         yield {
             "type": "done",
@@ -236,11 +236,11 @@ class ExperimentPlanner:
         ]
 
         try:
-            content = self.llm.invoke(messages)
-            if content:
-                yield {"type": "token", "content": content}
+            for event in self.llm.invoke_stream(messages):
+                yield event
         except Exception as e:
             yield {"type": "token", "content": f"方案优化失败：{e}"}
+            yield {"type": "done"}
 
         yield {"type": "done"}
 

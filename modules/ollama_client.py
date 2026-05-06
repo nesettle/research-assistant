@@ -1,4 +1,5 @@
 """Ollama wrapper using /api/chat with think=false to reliably disable Qwen3 thinking."""
+import json
 import logging
 import re
 from typing import Iterable, Any
@@ -69,6 +70,58 @@ class OllamaRawChat:
             "回答生成失败：模型本轮只输出了思考过程，未给出最终答案。"
             "请点击「清除上下文」后重试，或把问题拆成更具体的小问题。"
         )
+
+    def invoke_stream(self, messages: Iterable[Any]):
+        """Stream tokens from the model, yielding thinking and content events.
+
+        Yields dicts:
+          {"type": "thinking", "content": "..."}  — a chunk of thinking text
+          {"type": "token",    "content": "..."}  — a chunk of answer text
+          {"type": "done"}                        — generation finished
+        """
+        chat_messages = self._to_chat_messages(messages)
+        payload = {
+            "model": self.model,
+            "messages": chat_messages,
+            "think": self.allow_thinking,
+            "stream": True,
+            "keep_alive": self.keep_alive,
+            "options": {
+                "num_ctx": self.num_ctx,
+                "num_predict": self.num_predict,
+                "temperature": self.temperature,
+                "top_p": self.top_p,
+            },
+        }
+        response = requests.post(
+            f"{self.base_url}/api/chat",
+            json=payload,
+            timeout=self.timeout,
+            stream=True,
+        )
+        response.raise_for_status()
+
+        for line in response.iter_lines():
+            if not line:
+                continue
+            try:
+                data = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+
+            msg = data.get("message", {})
+
+            thinking_chunk = msg.get("thinking", "")
+            if thinking_chunk:
+                yield {"type": "thinking", "content": thinking_chunk}
+
+            content_chunk = msg.get("content", "")
+            if content_chunk:
+                yield {"type": "token", "content": content_chunk}
+
+            if data.get("done", False):
+                yield {"type": "done"}
+                break
 
     def _generate(
         self,

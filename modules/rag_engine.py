@@ -224,15 +224,15 @@ class RAGEngine:
         context = self._build_context(paper_sources, web_results)
         messages = self._build_messages(question, context, chat_history)
 
-        # 4. 流式调用 LLM；若流式连接中断，则回退到一次性生成
+        # 4. 流式调用 LLM
         yield {"type": "status", "content": "🤔 正在思考..."}
 
         try:
-            answer = self.llm.invoke(messages)
-            if answer:
-                yield {"type": "token", "content": answer}
+            for event in self.llm.invoke_stream(messages):
+                yield event
         except Exception as e:
             yield {"type": "token", "content": f"\n\n[回答生成失败：{e}]"}
+            yield {"type": "done"}
 
         yield {
             "type": "done",
@@ -308,34 +308,9 @@ class RAGEngine:
             elif msg["role"] == "assistant":
                 messages.append(AIMessage(content=msg["content"]))
 
-        # 添加当前问题。默认让模型展开分析；用户明确要求简短时尊重原要求。
-        messages.append(HumanMessage(content=self._expand_question_if_needed(question)))
+        messages.append(HumanMessage(content=question))
 
         return messages
-
-    def _expand_question_if_needed(self, question: str) -> str:
-        """默认提升回答充分度；遇到明确短回答要求时不额外展开。"""
-        short_markers = [
-            "简短",
-            "一句话",
-            "两点",
-            "2点",
-            "三点",
-            "3点",
-            "四点",
-            "4点",
-            "只写",
-            "不要展开",
-            "概括一下",
-        ]
-        if any(marker in question for marker in short_markers):
-            return question
-
-        return (
-            f"{question}\n\n"
-            "请给出较充分的科研分析回答：先直接给结论，再分 4-6 个要点展开，"
-            "每个要点说明依据、机制或意义，并标注来源。"
-        )
 
     def _trim_history_by_chars(self, chat_history: list, max_chars: int) -> list:
         """保留最近历史，避免旧回答把 prompt 撑得过大。"""

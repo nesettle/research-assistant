@@ -5,3 +5,69 @@
   Network URL: http://198.18.0.1:8502
   External URL: http://151.242.36.101:8502
 
++------------------------- Traceback (most recent call last) --------------------------+
+| C:\Users\lbwnb\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\r |
+| untime\scriptrunner\exec_code.py:129 in exec_func_with_error_handling                |
+|                                                                                      |
+| C:\Users\lbwnb\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\r |
+| untime\scriptrunner\script_runner.py:689 in code_to_exec                             |
+|                                                                                      |
+| C:\Users\lbwnb\research-assistant\app.py:16 in <module>                              |
+|                                                                                      |
+|    13 import config                                                                  |
+|    14 from modules.paper_processor import process_paper, get_paper_list              |
+|    15 from modules.vector_store import VectorStore                                   |
+| >  16 from modules.rag_engine import RAGEngine                                       |
+|    17 from modules.experiment_planner import ExperimentPlanner                       |
+|    18                                                                                |
+|    19 APP_CODE_VERSION = 4                                                           |
+|                                                                                      |
+| C:\Users\lbwnb\research-assistant\modules\rag_engine.py:12 in <module>               |
+|                                                                                      |
+|     9                                                                                |
+|    10 from modules.vector_store import VectorStore                                   |
+|    11 from modules.web_search import web_search                                      |
+| >  12 from modules.ollama_client import OllamaRawChat                                |
+|    13 import config                                                                  |
+|    14                                                                                |
+|    15                                                                                |
++--------------------------------------------------------------------------------------+
++--------------------------------------------------------------------------------------+
+|  C:\Users\lbwnb\research-assistant\modules\ollama_client.py:69                       |
+|             "回答生成失败：模型本轮只输出了思考过程，未给出最终答案。"               |
+|             ▲                                                                        |
++--------------------------------------------------------------------------------------+
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
++------------------------- Traceback (most recent call last) --------------------------+
+| C:\Users\lbwnb\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\r |
+| untime\scriptrunner\exec_code.py:129 in exec_func_with_error_handling                |
+|                                                                                      |
+| C:\Users\lbwnb\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\r |
+| untime\scriptrunner\script_runner.py:689 in code_to_exec                             |
+|                                                                                      |
+| C:\Users\lbwnb\research-assistant\app.py:16 in <module>                              |
+|                                                                                      |
+|    13 import config                                                                  |
+|    14 from modules.paper_processor import process_paper, get_paper_list              |
+|    15 from modules.vector_store import VectorStore                                   |
+| >  16 from modules.rag_engine import RAGEngine                                       |
+|    17 from modules.experiment_planner import ExperimentPlanner                       |
+|    18                                                                                |
+|    19 APP_CODE_VERSION = 4                                                           |
+|                                                                                      |
+| C:\Users\lbwnb\research-assistant\modules\rag_engine.py:12 in <module>               |
+|                                                                                      |
+|     9                                                                                |
+|    10 from modules.vector_store import VectorStore                                   |
+|    11 from modules.web_search import web_search                                      |
+| >  12 from modules.ollama_client import OllamaRawChat                                |
+|    13 import config                                                                  |
+|    14                                                                                |
+|    15                                                                                |
++--------------------------------------------------------------------------------------+
++--------------------------------------------------------------------------------------+
+|  C:\Users\lbwnb\research-assistant\modules\ollama_client.py:69                       |
+|             "回答生成失败：模型本轮只输出了思考过程，未给出最终答案。"               |
+|             ▲                                                                        |
++--------------------------------------------------------------------------------------+
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
