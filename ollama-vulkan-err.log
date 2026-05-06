@@ -1,0 +1,1471 @@
+time=2026-05-06T02:37:41.377+08:00 level=INFO source=routes.go:1752 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:C:\\Users\\lbwnb\\.ollama\\models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES:]"
+time=2026-05-06T02:37:41.383+08:00 level=INFO source=routes.go:1754 msg="Ollama cloud disabled: false"
+time=2026-05-06T02:37:41.385+08:00 level=INFO source=images.go:499 msg="total blobs: 7"
+time=2026-05-06T02:37:41.386+08:00 level=INFO source=images.go:506 msg="total unused blobs removed: 0"
+time=2026-05-06T02:37:41.387+08:00 level=INFO source=routes.go:1810 msg="Listening on 127.0.0.1:11434 (version 0.20.5)"
+time=2026-05-06T02:37:41.388+08:00 level=INFO source=runner.go:67 msg="discovering available GPUs..."
+time=2026-05-06T02:37:41.400+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64010"
+time=2026-05-06T02:37:41.480+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64016"
+time=2026-05-06T02:37:41.597+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64022"
+time=2026-05-06T02:37:41.922+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64028"
+time=2026-05-06T02:37:42.287+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64034"
+time=2026-05-06T02:37:42.444+08:00 level=INFO source=types.go:42 msg="inference compute" id=00000000-0d00-0000-0000-000000000000 filter_id="" library=Vulkan compute=0.0 name=Vulkan0 description="AMD Radeon RX 6750 GRE 12GB" libdirs=ollama,vulkan driver=0.0 pci_id=0000:0d:00.0 type=discrete total="12.0 GiB" available="10.1 GiB"
+time=2026-05-06T02:37:42.444+08:00 level=INFO source=routes.go:1860 msg="vram-based default context" total_vram="12.0 GiB" default_num_ctx=4096
+time=2026-05-06T02:38:20.891+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64069"
+time=2026-05-06T02:38:21.235+08:00 level=INFO source=cpu_windows.go:148 msg=packages count=1
+time=2026-05-06T02:38:21.235+08:00 level=INFO source=cpu_windows.go:195 msg="" package=0 cores=6 efficiency=0 threads=12
+time=2026-05-06T02:38:21.285+08:00 level=WARN source=server.go:209 msg="flash attention enabled but not supported by model"
+time=2026-05-06T02:38:21.286+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --model C:\\Users\\lbwnb\\.ollama\\models\\blobs\\sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439 --port 64075"
+time=2026-05-06T02:38:21.289+08:00 level=INFO source=sched.go:484 msg="system memory" total="31.9 GiB" free="17.9 GiB" free_swap="11.4 GiB"
+time=2026-05-06T02:38:21.289+08:00 level=INFO source=sched.go:491 msg="gpu memory" id=00000000-0d00-0000-0000-000000000000 library=Vulkan available="9.7 GiB" free="10.1 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-05-06T02:38:21.289+08:00 level=INFO source=server.go:771 msg="loading model" "model layers"=29 requested=-1
+time=2026-05-06T02:38:21.328+08:00 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-05-06T02:38:21.335+08:00 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:64075"
+time=2026-05-06T02:38:21.341+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T02:38:21.361+08:00 level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q8_0 name="Qwen3 Embedding 0.6b" description="" num_tensors=310 num_key_values=37
+load_backend: loaded CPU backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6750 GRE 12GB (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\vulkan\ggml-vulkan.dll
+time=2026-05-06T02:38:21.412+08:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(clang)
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 1988186112.00 bytes (1.85 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10849763328 total: 12837949440
+time=2026-05-06T02:38:21.583+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 1988186112.00 bytes (1.85 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10849763328 total: 12837949440
+time=2026-05-06T02:38:21.808+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=device.go:240 msg="model weights" device=Vulkan0 size="603.9 MiB"
+time=2026-05-06T02:38:21.808+08:00 level=INFO source=ggml.go:482 msg="offloading 28 repeating layers to GPU"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=ggml.go:494 msg="offloaded 29/29 layers to GPU"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=device.go:245 msg="model weights" device=CPU size="157.4 MiB"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=device.go:251 msg="kv cache" device=Vulkan0 size="448.0 MiB"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=device.go:262 msg="compute graph" device=Vulkan0 size="152.0 MiB"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=device.go:267 msg="compute graph" device=CPU size="2.0 MiB"
+time=2026-05-06T02:38:21.809+08:00 level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+time=2026-05-06T02:38:21.810+08:00 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-05-06T02:38:21.810+08:00 level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+time=2026-05-06T02:38:21.810+08:00 level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+time=2026-05-06T02:38:22.311+08:00 level=INFO source=server.go:1402 msg="llama runner started in 1.02 seconds"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2662014976.00 bytes (2.48 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10175934464 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2662014976.00 bytes (2.48 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10175934464 total: 12837949440
+time=2026-05-06T02:38:24.600+08:00 level=INFO source=cpu_windows.go:148 msg=packages count=1
+time=2026-05-06T02:38:24.600+08:00 level=INFO source=cpu_windows.go:195 msg="" package=0 cores=6 efficiency=0 threads=12
+time=2026-05-06T02:38:24.600+08:00 level=INFO source=sched.go:627 msg="updated VRAM based on existing loaded models" gpu=00000000-0d00-0000-0000-000000000000 library=Vulkan total="12.0 GiB" available="9.5 GiB"
+time=2026-05-06T02:38:24.651+08:00 level=INFO source=server.go:259 msg="enabling flash attention"
+time=2026-05-06T02:38:24.652+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --model C:\\Users\\lbwnb\\.ollama\\models\\blobs\\sha256-3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f --port 64084"
+time=2026-05-06T02:38:24.655+08:00 level=INFO source=sched.go:484 msg="system memory" total="31.9 GiB" free="17.1 GiB" free_swap="9.8 GiB"
+time=2026-05-06T02:38:24.655+08:00 level=INFO source=sched.go:491 msg="gpu memory" id=00000000-0d00-0000-0000-000000000000 library=Vulkan available="9.0 GiB" free="9.5 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-05-06T02:38:24.655+08:00 level=INFO source=server.go:771 msg="loading model" "model layers"=37 requested=-1
+time=2026-05-06T02:38:24.695+08:00 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-05-06T02:38:24.702+08:00 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:64084"
+time=2026-05-06T02:38:24.708+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:6 GPULayers:37[ID:00000000-0d00-0000-0000-000000000000 Layers:37(0..36)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T02:38:24.728+08:00 level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q4_K_M name="Qwen3 4B Thinking 2507" description="" num_tensors=398 num_key_values=33
+load_backend: loaded CPU backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6750 GRE 12GB (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\vulkan\ggml-vulkan.dll
+time=2026-05-06T02:38:24.780+08:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(clang)
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2663190528.00 bytes (2.48 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10174758912 total: 12837949440
+time=2026-05-06T02:38:24.951+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:6 GPULayers:37[ID:00000000-0d00-0000-0000-000000000000 Layers:37(0..36)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2663190528.00 bytes (2.48 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10174758912 total: 12837949440
+time=2026-05-06T02:38:25.318+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:6 GPULayers:37[ID:00000000-0d00-0000-0000-000000000000 Layers:37(0..36)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T02:38:25.318+08:00 level=INFO source=device.go:240 msg="model weights" device=Vulkan0 size="2.3 GiB"
+time=2026-05-06T02:38:25.318+08:00 level=INFO source=ggml.go:482 msg="offloading 36 repeating layers to GPU"
+time=2026-05-06T02:38:25.318+08:00 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-05-06T02:38:25.318+08:00 level=INFO source=ggml.go:494 msg="offloaded 37/37 layers to GPU"
+time=2026-05-06T02:38:25.322+08:00 level=INFO source=device.go:245 msg="model weights" device=CPU size="304.3 MiB"
+time=2026-05-06T02:38:25.322+08:00 level=INFO source=device.go:251 msg="kv cache" device=Vulkan0 size="1.1 GiB"
+time=2026-05-06T02:38:25.322+08:00 level=INFO source=device.go:262 msg="compute graph" device=Vulkan0 size="86.0 MiB"
+time=2026-05-06T02:38:25.323+08:00 level=INFO source=device.go:267 msg="compute graph" device=CPU size="5.0 MiB"
+time=2026-05-06T02:38:25.323+08:00 level=INFO source=device.go:272 msg="total memory" size="3.8 GiB"
+time=2026-05-06T02:38:25.323+08:00 level=INFO source=sched.go:561 msg="loaded runners" count=2
+time=2026-05-06T02:38:25.323+08:00 level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+time=2026-05-06T02:38:25.323+08:00 level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+time=2026-05-06T02:38:26.825+08:00 level=INFO source=server.go:1402 msg="llama runner started in 2.17 seconds"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 5267722240.00 bytes (4.91 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 7570227200 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 5267722240.00 bytes (4.91 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 7570227200 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4592717824.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8245231616 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4606914560.00 bytes (4.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8231034880 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4606914560.00 bytes (4.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8231034880 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4606914560.00 bytes (4.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8231034880 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4606914560.00 bytes (4.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8231034880 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4593258496.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8244690944 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4593258496.00 bytes (4.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8244690944 total: 12837949440
+time=2026-05-06T03:11:09.370+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49309"
+time=2026-05-06T03:11:09.735+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49316"
+time=2026-05-06T03:11:10.093+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49323"
+time=2026-05-06T03:11:10.445+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49329"
+time=2026-05-06T03:11:10.804+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49335"
+time=2026-05-06T03:11:11.151+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49341"
+time=2026-05-06T03:11:11.504+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49350"
+time=2026-05-06T03:11:11.864+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49356"
+time=2026-05-06T03:11:12.219+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49362"
+time=2026-05-06T03:11:12.569+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49368"
+time=2026-05-06T03:11:12.927+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49374"
+time=2026-05-06T03:11:13.280+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49380"
+time=2026-05-06T03:11:13.634+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49386"
+time=2026-05-06T03:11:13.992+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49392"
+time=2026-05-06T03:11:14.116+08:00 level=INFO source=runner.go:464 msg="failure during GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\vulkan]" extra_envs=map[] error="failed to finish discovery before timeout"
+time=2026-05-06T03:11:14.116+08:00 level=WARN source=runner.go:356 msg="unable to refresh free memory, using old values"
+time=2026-05-06T03:11:14.117+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 49398"
+time=2026-05-06T03:11:14.120+08:00 level=INFO source=runner.go:464 msg="failure during GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\vulkan]" extra_envs=map[] error="failed to finish discovery before timeout"
+time=2026-05-06T03:11:14.120+08:00 level=WARN source=runner.go:356 msg="unable to refresh free memory, using old values"
+time=2026-05-06T13:53:32.950+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 63668"
+time=2026-05-06T13:53:33.566+08:00 level=INFO source=cpu_windows.go:148 msg=packages count=1
+time=2026-05-06T13:53:33.566+08:00 level=INFO source=cpu_windows.go:195 msg="" package=0 cores=6 efficiency=0 threads=12
+time=2026-05-06T13:53:33.619+08:00 level=WARN source=server.go:209 msg="flash attention enabled but not supported by model"
+time=2026-05-06T13:53:33.620+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --model C:\\Users\\lbwnb\\.ollama\\models\\blobs\\sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439 --port 63677"
+time=2026-05-06T13:53:33.622+08:00 level=INFO source=sched.go:484 msg="system memory" total="31.9 GiB" free="17.1 GiB" free_swap="11.1 GiB"
+time=2026-05-06T13:53:33.622+08:00 level=INFO source=sched.go:491 msg="gpu memory" id=00000000-0d00-0000-0000-000000000000 library=Vulkan available="9.5 GiB" free="9.9 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-05-06T13:53:33.622+08:00 level=INFO source=server.go:771 msg="loading model" "model layers"=29 requested=-1
+time=2026-05-06T13:53:33.665+08:00 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-05-06T13:53:33.672+08:00 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:63677"
+time=2026-05-06T13:53:33.676+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T13:53:33.700+08:00 level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q8_0 name="Qwen3 Embedding 0.6b" description="" num_tensors=310 num_key_values=37
+load_backend: loaded CPU backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6750 GRE 12GB (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\vulkan\ggml-vulkan.dll
+time=2026-05-06T13:53:33.758+08:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(clang)
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2183507968.00 bytes (2.03 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10654441472 total: 12837949440
+time=2026-05-06T13:53:33.937+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2183507968.00 bytes (2.03 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10654441472 total: 12837949440
+time=2026-05-06T13:53:34.208+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=device.go:240 msg="model weights" device=Vulkan0 size="603.9 MiB"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=ggml.go:482 msg="offloading 28 repeating layers to GPU"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=device.go:245 msg="model weights" device=CPU size="157.4 MiB"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=ggml.go:494 msg="offloaded 29/29 layers to GPU"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=device.go:251 msg="kv cache" device=Vulkan0 size="448.0 MiB"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=device.go:262 msg="compute graph" device=Vulkan0 size="152.0 MiB"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=device.go:267 msg="compute graph" device=CPU size="2.0 MiB"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+time=2026-05-06T13:53:34.209+08:00 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-05-06T13:53:34.210+08:00 level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+time=2026-05-06T13:53:34.210+08:00 level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+time=2026-05-06T13:53:34.711+08:00 level=INFO source=server.go:1402 msg="llama runner started in 1.09 seconds"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2783322112.00 bytes (2.59 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10054627328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2783322112.00 bytes (2.59 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10054627328 total: 12837949440
+time=2026-05-06T13:53:37.061+08:00 level=INFO source=cpu_windows.go:148 msg=packages count=1
+time=2026-05-06T13:53:37.061+08:00 level=INFO source=cpu_windows.go:195 msg="" package=0 cores=6 efficiency=0 threads=12
+time=2026-05-06T13:53:37.061+08:00 level=INFO source=sched.go:627 msg="updated VRAM based on existing loaded models" gpu=00000000-0d00-0000-0000-000000000000 library=Vulkan total="12.0 GiB" available="9.4 GiB"
+time=2026-05-06T13:53:37.113+08:00 level=INFO source=server.go:259 msg="enabling flash attention"
+time=2026-05-06T13:53:37.114+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --model C:\\Users\\lbwnb\\.ollama\\models\\blobs\\sha256-3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f --port 63686"
+time=2026-05-06T13:53:37.116+08:00 level=INFO source=sched.go:484 msg="system memory" total="31.9 GiB" free="16.4 GiB" free_swap="9.5 GiB"
+time=2026-05-06T13:53:37.116+08:00 level=INFO source=sched.go:491 msg="gpu memory" id=00000000-0d00-0000-0000-000000000000 library=Vulkan available="8.9 GiB" free="9.4 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-05-06T13:53:37.117+08:00 level=INFO source=server.go:771 msg="loading model" "model layers"=37 requested=-1
+time=2026-05-06T13:53:37.163+08:00 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-05-06T13:53:37.170+08:00 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:63686"
+time=2026-05-06T13:53:37.181+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:6 GPULayers:37[ID:00000000-0d00-0000-0000-000000000000 Layers:37(0..36)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T13:53:37.202+08:00 level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q4_K_M name="Qwen3 4B Thinking 2507" description="" num_tensors=398 num_key_values=33
+load_backend: loaded CPU backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6750 GRE 12GB (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\vulkan\ggml-vulkan.dll
+time=2026-05-06T13:53:37.255+08:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(clang)
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2784497664.00 bytes (2.59 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10053451776 total: 12837949440
+time=2026-05-06T13:53:37.430+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:6 GPULayers:37[ID:00000000-0d00-0000-0000-000000000000 Layers:37(0..36)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 2784497664.00 bytes (2.59 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 10053451776 total: 12837949440
+time=2026-05-06T13:53:37.888+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:6 GPULayers:37[ID:00000000-0d00-0000-0000-000000000000 Layers:37(0..36)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T13:53:37.888+08:00 level=INFO source=device.go:240 msg="model weights" device=Vulkan0 size="2.3 GiB"
+time=2026-05-06T13:53:37.888+08:00 level=INFO source=ggml.go:482 msg="offloading 36 repeating layers to GPU"
+time=2026-05-06T13:53:37.888+08:00 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-05-06T13:53:37.888+08:00 level=INFO source=ggml.go:494 msg="offloaded 37/37 layers to GPU"
+time=2026-05-06T13:53:37.888+08:00 level=INFO source=device.go:245 msg="model weights" device=CPU size="304.3 MiB"
+time=2026-05-06T13:53:37.889+08:00 level=INFO source=device.go:251 msg="kv cache" device=Vulkan0 size="1.1 GiB"
+time=2026-05-06T13:53:37.889+08:00 level=INFO source=device.go:262 msg="compute graph" device=Vulkan0 size="86.0 MiB"
+time=2026-05-06T13:53:37.889+08:00 level=INFO source=device.go:267 msg="compute graph" device=CPU size="5.0 MiB"
+time=2026-05-06T13:53:37.889+08:00 level=INFO source=device.go:272 msg="total memory" size="3.8 GiB"
+time=2026-05-06T13:53:37.889+08:00 level=INFO source=sched.go:561 msg="loaded runners" count=2
+time=2026-05-06T13:53:37.889+08:00 level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+time=2026-05-06T13:53:37.890+08:00 level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+time=2026-05-06T13:53:39.642+08:00 level=INFO source=server.go:1402 msg="llama runner started in 2.53 seconds"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 7506489344.00 bytes (6.99 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 5331460096 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 7506489344.00 bytes (6.99 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 5331460096 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6831353856.00 bytes (6.36 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6006595584 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6818222080.00 bytes (6.35 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6019727360 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6747230208.00 bytes (6.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6090719232 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6747230208.00 bytes (6.28 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6090719232 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6764539904.00 bytes (6.30 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6073409536 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6752727040.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6085222400 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6752989184.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084960256 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6753775616.00 bytes (6.29 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6084173824 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6721482752.00 bytes (6.26 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6116466688 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6721482752.00 bytes (6.26 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 6116466688 total: 12837949440
+time=2026-05-06T14:15:17.881+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 65226"
+time=2026-05-06T14:15:17.884+08:00 level=INFO source=runner.go:464 msg="failure during GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\vulkan]" extra_envs=map[] error="failed to finish discovery before timeout"
+time=2026-05-06T14:15:17.884+08:00 level=WARN source=runner.go:356 msg="unable to refresh free memory, using old values"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6841585664.00 bytes (6.37 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 5996363776 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6841585664.00 bytes (6.37 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 5996363776 total: 12837949440
+time=2026-05-06T14:18:06.232+08:00 level=INFO source=cpu_windows.go:148 msg=packages count=1
+time=2026-05-06T14:18:06.232+08:00 level=INFO source=cpu_windows.go:195 msg="" package=0 cores=6 efficiency=0 threads=12
+time=2026-05-06T14:18:06.232+08:00 level=INFO source=sched.go:627 msg="updated VRAM based on existing loaded models" gpu=00000000-0d00-0000-0000-000000000000 library=Vulkan total="12.0 GiB" available="5.6 GiB"
+time=2026-05-06T14:18:06.285+08:00 level=WARN source=server.go:209 msg="flash attention enabled but not supported by model"
+time=2026-05-06T14:18:06.289+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --model C:\\Users\\lbwnb\\.ollama\\models\\blobs\\sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439 --port 65478"
+time=2026-05-06T14:18:06.291+08:00 level=INFO source=sched.go:484 msg="system memory" total="31.9 GiB" free="14.8 GiB" free_swap="8.2 GiB"
+time=2026-05-06T14:18:06.291+08:00 level=INFO source=sched.go:491 msg="gpu memory" id=00000000-0d00-0000-0000-000000000000 library=Vulkan available="5.1 GiB" free="5.6 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-05-06T14:18:06.292+08:00 level=INFO source=server.go:771 msg="loading model" "model layers"=29 requested=-1
+time=2026-05-06T14:18:06.332+08:00 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-05-06T14:18:06.340+08:00 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:65478"
+time=2026-05-06T14:18:06.345+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T14:18:06.364+08:00 level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q8_0 name="Qwen3 Embedding 0.6b" description="" num_tensors=310 num_key_values=37
+load_backend: loaded CPU backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6750 GRE 12GB (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\lbwnb\AppData\Local\Programs\Ollama\lib\ollama\vulkan\ggml-vulkan.dll
+time=2026-05-06T14:18:06.415+08:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(clang)
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6842761216.00 bytes (6.37 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 5995188224 total: 12837949440
+time=2026-05-06T14:18:06.582+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 6842761216.00 bytes (6.37 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 5995188224 total: 12837949440
+time=2026-05-06T14:18:06.791+08:00 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:6 GPULayers:29[ID:00000000-0d00-0000-0000-000000000000 Layers:29(0..28)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-06T14:18:06.791+08:00 level=INFO source=ggml.go:482 msg="offloading 28 repeating layers to GPU"
+time=2026-05-06T14:18:06.791+08:00 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-05-06T14:18:06.791+08:00 level=INFO source=ggml.go:494 msg="offloaded 29/29 layers to GPU"
+time=2026-05-06T14:18:06.791+08:00 level=INFO source=device.go:240 msg="model weights" device=Vulkan0 size="603.9 MiB"
+time=2026-05-06T14:18:06.792+08:00 level=INFO source=device.go:245 msg="model weights" device=CPU size="157.4 MiB"
+time=2026-05-06T14:18:06.792+08:00 level=INFO source=device.go:251 msg="kv cache" device=Vulkan0 size="448.0 MiB"
+time=2026-05-06T14:18:06.792+08:00 level=INFO source=device.go:262 msg="compute graph" device=Vulkan0 size="152.0 MiB"
+time=2026-05-06T14:18:06.792+08:00 level=INFO source=device.go:267 msg="compute graph" device=CPU size="2.0 MiB"
+time=2026-05-06T14:18:06.792+08:00 level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+time=2026-05-06T14:18:06.792+08:00 level=INFO source=sched.go:561 msg="loaded runners" count=2
+time=2026-05-06T14:18:06.792+08:00 level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+time=2026-05-06T14:18:06.793+08:00 level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+time=2026-05-06T14:18:07.294+08:00 level=INFO source=server.go:1402 msg="llama runner started in 1.00 seconds"
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 5136609280.00 bytes (4.78 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 7701340160 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 5136609280.00 bytes (4.78 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 7701340160 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4469338112.00 bytes (4.16 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8368611328 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4472795136.00 bytes (4.17 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8365154304 total: 12837949440
+ggml_backend_vk_get_device_memory called: uuid 00000000-0d00-0000-0000-000000000000
+ggml_backend_vk_get_device_memory called: luid 0x000000000000cd53
+ggml_dxgi_pdh_init called
+DXGI + PDH Initialized. Getting GPU free memory info
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x000000000000CD53, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: AMD Radeon RX 6750 GRE 12GB, LUID: 0x0000000000016C73, Dedicated: 11.96 GB, Shared: 15.95 GB
+[DXGI] Adapter Description: Microsoft Basic Render Driver, LUID: 0x000000000000F953, Dedicated: 0.00 GB, Shared: 15.95 GB
+Discrete GPU (AMD Radeon RX 6750 GRE 12GB) with LUID 0x000000000000cd53 detected. Dedicated Total: 12837949440.00 bytes (11.96 GB), Dedicated Usage: 4472795136.00 bytes (4.17 GB)
+ggml_backend_vk_get_device_memory utilizing DXGI + PDH memory reporting free: 8365154304 total: 12837949440
+time=2026-05-06T15:04:29.365+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52316"
+time=2026-05-06T15:04:29.745+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52326"
+time=2026-05-06T15:04:30.095+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52332"
+time=2026-05-06T15:04:30.449+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52338"
+time=2026-05-06T15:04:30.794+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52344"
+time=2026-05-06T15:04:31.153+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52351"
+time=2026-05-06T15:04:31.500+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52357"
+time=2026-05-06T15:04:31.856+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52363"
+time=2026-05-06T15:04:32.209+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52369"
+time=2026-05-06T15:04:32.558+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52375"
+time=2026-05-06T15:04:32.915+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52381"
+time=2026-05-06T15:04:33.262+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52387"
+time=2026-05-06T15:04:33.629+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52393"
+time=2026-05-06T15:04:33.994+08:00 level=INFO source=server.go:444 msg="starting runner" cmd="C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 52399"
+time=2026-05-06T15:04:34.111+08:00 level=INFO source=runner.go:464 msg="failure during GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\lbwnb\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\vulkan]" extra_envs=map[] error="failed to finish discovery before timeout"
+time=2026-05-06T15:04:34.113+08:00 level=WARN source=runner.go:356 msg="unable to refresh free memory, using old values"
