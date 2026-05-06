@@ -1,4 +1,5 @@
-"""Small Ollama wrapper that bypasses Qwen3's forced thinking chat template."""
+"""Ollama wrapper using /api/chat with think=false to reliably disable Qwen3 thinking."""
+import logging
 import re
 from typing import Iterable, Any
 
@@ -6,13 +7,15 @@ import requests
 
 import config
 
+logger = logging.getLogger(__name__)
+
 
 class OllamaRawChat:
-    """Render chat messages manually and call /api/generate with raw=True.
+    """Call Ollama /api/chat with think=false to suppress Qwen3 <think> output.
 
-    The bundled qwen3:4b Ollama template starts every assistant turn with
-    ``<think>``, which can spend the whole response budget on thinking text.
-    Raw prompting keeps the same model weights but avoids that injected prefix.
+    Previous approach used /api/generate with raw=True and manual ChatML
+    templating, but Ollama's generate endpoint has a known bug where
+    the think parameter is ignored for Qwen3 models.
     """
 
     def __init__(
@@ -38,95 +41,85 @@ class OllamaRawChat:
         self.allow_thinking = config.LLM_ALLOW_THINKING if allow_thinking is None else allow_thinking
 
     def invoke(self, messages: Iterable[Any]) -> str:
-        if self.allow_thinking:
-            prompt = self._render_prompt(messages, thinking=True)
-            return self._generate(prompt, clean=False)
+        chat_messages = self._to_chat_messages(messages)
 
-        prompt = self._render_prompt(messages, prefill="最终回答：\n结论：")
+        if self.allow_thinking:
+            return self._generate(chat_messages, think=True)
+
         answer = self._generate(
-            prompt,
-            clean=False,
+            chat_messages,
             num_predict=min(self.num_predict, config.LLM_STABLE_NUM_PREDICT),
         )
         cleaned = self._clean_or_extract_answer(answer)
         if cleaned:
             return cleaned
 
-        retry_prompt = self._render_prompt(
-            messages,
-            prefill="最终回答：\n请直接列出判断，不要解释你如何思考。\n\n1. ",
-        )
+        logger.info("First attempt empty after cleaning, retrying with /no_think hint")
+        retry_messages = self._append_no_think_hint(chat_messages)
         retry_answer = self._generate(
-            retry_prompt,
-            clean=False,
+            retry_messages,
             num_predict=min(self.num_predict, 1024),
+            temperature=0.1,
         )
         cleaned = self._clean_or_extract_answer(retry_answer)
         if cleaned:
-            return "1. " + cleaned.lstrip()
+            return cleaned
 
         return (
             "回答生成失败：模型本轮只输出了思考过程，未给出最终答案。"
-            "请点击“清除上下文”后重试，或把问题拆成更具体的小问题。"
+            "请点击「清除上下文」后重试，或把问题拆成更具体的小问题。"
         )
 
-    def _generate(self, prompt: str, clean: bool = True, num_predict: int = None) -> str:
+    def _generate(
+        self,
+        messages: list[dict],
+        think: bool = False,
+        num_predict: int = None,
+        temperature: float = None,
+    ) -> str:
         payload = {
             "model": self.model,
-            "prompt": prompt,
+            "messages": messages,
+            "think": think,
             "stream": False,
-            "raw": True,
             "keep_alive": self.keep_alive,
             "options": {
                 "num_ctx": self.num_ctx,
                 "num_predict": num_predict or self.num_predict,
-                "temperature": self.temperature,
+                "temperature": temperature if temperature is not None else self.temperature,
                 "top_p": self.top_p,
-                "stop": ["<|im_end|>", "<|im_start|>"],
             },
         }
         response = requests.post(
-            f"{self.base_url}/api/generate",
+            f"{self.base_url}/api/chat",
             json=payload,
             timeout=self.timeout,
         )
         response.raise_for_status()
-        text = response.json().get("response", "")
-        return self._clean_response(text) if clean else text
+        data = response.json()
+        text = data.get("message", {}).get("content", "")
+        logger.debug("Raw response (first 500 chars): %s", text[:500])
+        logger.debug("Raw response length: %d", len(text))
+        return text
 
-    def _render_prompt(
-        self,
-        messages: Iterable[Any],
-        prefill: str = "最终回答：",
-        thinking: bool = False,
-    ) -> str:
-        if thinking:
-            system_text = (
-                "/think\n请充分思考后回答。可以输出分析过程，但最后必须给出完整结论。"
-            )
-            assistant_prefix = ""
-        else:
-            system_text = (
-                "/no_think\n直接给出最终回答，不要输出思考过程，不要输出 <think>、</think> 或 reasoning 内容。"
-            )
-            assistant_prefix = prefill
-        parts = [
-            "<|im_start|>system\n"
-            f"{system_text}<|im_end|>\n"
-        ]
-        for message in messages:
-            role = self._role_of(message)
-            content = self._content_of(message)
+    def _to_chat_messages(self, messages: Iterable[Any]) -> list[dict]:
+        result = []
+        for msg in messages:
+            role = self._role_of(msg)
+            content = self._content_of(msg)
             if not content:
                 continue
-            parts.append(f"<|im_start|>{role}\n{content}<|im_end|>\n")
-        if not thinking:
-            for index in range(len(parts) - 1, -1, -1):
-                if parts[index].startswith("<|im_start|>user\n"):
-                    parts[index] = parts[index].replace("<|im_end|>\n", "\n\n/no_think<|im_end|>\n", 1)
-                    break
-        parts.append(f"<|im_start|>assistant\n{assistant_prefix}")
-        return "".join(parts)
+            result.append({"role": role, "content": content})
+        return result
+
+    def _append_no_think_hint(self, messages: list[dict]) -> list[dict]:
+        """Return a copy of messages with /no_think appended to the last user message."""
+        result = [m.copy() for m in messages]
+        for i in range(len(result) - 1, -1, -1):
+            if result[i]["role"] == "user":
+                result[i]["content"] += "\n\n/no_think"
+                break
+        return result
 
     def _role_of(self, message: Any) -> str:
         if isinstance(message, dict):
@@ -146,17 +139,19 @@ class OllamaRawChat:
             return str(message.get("content", ""))
         return str(getattr(message, "content", ""))
 
+    # ------------------------------------------------------------------
+    # Response cleaning (kept as safety net, but much less aggressive)
+    # ------------------------------------------------------------------
+
     def _clean_response(self, text: str) -> str:
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
         text = re.sub(r"<think>.*", "", text, flags=re.DOTALL | re.IGNORECASE)
         text = text.replace("<think>", "").replace("</think>", "")
-        text = re.sub(r"^\s*最终回答[:：]\s*", "", text)
-        text = re.sub(r"^\s*结论[:：]\s*", "", text)
-        text = re.sub(r"^\s*根据参考资料，结论如下[:：]?\s*", "", text)
         return self._dedupe_repeated_text(text.strip())
 
     def _clean_or_extract_answer(self, text: str) -> str:
         if not text:
+            logger.warning("Model returned empty string")
             return ""
 
         cleaned = self._clean_response(text)
@@ -172,15 +167,13 @@ class OllamaRawChat:
         if before_think and len(before_think) >= 20 and not self._looks_like_reasoning(before_think):
             return before_think
 
+        logger.warning(
+            "All cleaning strategies failed. Raw first 300 chars: %s", text[:300]
+        )
         return ""
 
     def _extract_final_part(self, text: str) -> str:
-        markers = [
-            "最终回答",
-            "直接结论",
-            "结论如下",
-            "综上",
-        ]
+        markers = ["最终回答", "直接结论", "结论如下", "综上"]
         for marker in markers:
             index = text.rfind(marker)
             if index >= 0:
@@ -190,57 +183,68 @@ class OllamaRawChat:
                     return final.strip()
         return ""
 
-    def _is_final_answer(self, text: str) -> bool:
-        if not text or len(text.strip()) < 20:
-            return False
-        return not self._looks_like_reasoning(text)
-
     def _looks_like_reasoning(self, text: str) -> bool:
         head = text.strip()[:1200]
-        markers = [
-            "首先，用户",
+
+        strong_markers = [
             "用户要求",
             "用户问",
-            "我需要",
-            "我必须",
-            "我应该",
-            "我要",
             "回顾参考资料",
             "最终回答格式",
             "草稿",
-            "关键点：",
             "从参考资料中提取",
             "检查相关度",
-            "为了安全",
-            "用户说",
-            "所以我",
             "不能输出思考",
             "不要输出思考过程",
             "reasoning 内容",
         ]
-        hits = sum(1 for marker in markers if marker in head)
-        if hits >= 2:
+        weak_markers = [
+            "首先，用户",
+            "我需要",
+            "我必须",
+            "我应该",
+            "我要",
+            "关键点：",
+            "为了安全",
+            "用户说",
+            "所以我",
+        ]
+
+        strong_hits = sum(1 for m in strong_markers if m in head)
+        weak_hits = sum(1 for m in weak_markers if m in head)
+
+        if strong_hits >= 2:
+            logger.debug("Reasoning detected: %d strong hits", strong_hits)
             return True
-        return bool(re.match(r"^(首先|先|好的|嗯|我们需要|需要先|接下来)[，,]", head))
+        if strong_hits >= 1 and weak_hits >= 2:
+            logger.debug(
+                "Reasoning detected: %d strong + %d weak hits", strong_hits, weak_hits
+            )
+            return True
+
+        reasoning_opener = re.match(
+            r"^(好的|嗯)[，,].{0,20}(让我|我来|我先|分析|看看|思考|整理)", head
+        )
+        if reasoning_opener:
+            logger.debug("Reasoning detected via opener pattern")
+            return True
+
+        return False
 
     def _dedupe_repeated_text(self, text: str) -> str:
-        text = re.sub(
-            r"\n\n结论：(.+?)(?:\n\n1\.\s*)?$",
-            "",
-            text,
-            flags=re.DOTALL,
-        ).strip()
+        if len(text) < 100:
+            return text
 
         paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-        if len(paragraphs) >= 2 and len(paragraphs) % 2 == 0:
+        if len(paragraphs) >= 4 and len(paragraphs) % 2 == 0:
             half = len(paragraphs) // 2
             if paragraphs[:half] == paragraphs[half:]:
                 return "\n\n".join(paragraphs[:half])
 
         compact = re.sub(r"\s+", "", text)
-        if len(compact) % 2 == 0:
+        if len(compact) >= 200 and len(compact) % 2 == 0:
             midpoint = len(compact) // 2
             if compact[:midpoint] == compact[midpoint:]:
-                return text[:len(text) // 2].strip()
+                return text[: len(text) // 2].strip()
 
         return text
