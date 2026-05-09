@@ -74,7 +74,7 @@ def extract_text_from_pdf(pdf_path: str) -> Dict:
 
 def process_paper(pdf_path: str) -> List[Dict]:
     """
-    处理单篇论文：解析 PDF → 智能分块 → 返回带元信息的文本块
+    处理单篇论文：解析 PDF → 全文统一分块 → 返回带元信息的文本块
 
     Args:
         pdf_path: PDF 文件路径
@@ -84,25 +84,51 @@ def process_paper(pdf_path: str) -> List[Dict]:
     """
     result = extract_text_from_pdf(pdf_path)
     metadata = result["metadata"]
+    pages = result["pages"]
 
-    all_chunks = []
+    if not pages:
+        return []
 
-    # 按页分块，每页独立分块以保留页码信息
-    for page_info in result["pages"]:
-        page_meta = {
-            **metadata,
-            "page_num": page_info["page_num"],
-            "source_type": "local_paper",
-        }
-        chunks = split_text(
-            text=page_info["text"],
-            chunk_size=config.CHUNK_SIZE,
-            chunk_overlap=config.CHUNK_OVERLAP,
-            metadata=page_meta,
-        )
-        all_chunks.extend(chunks)
+    # 拼接全文，记录每页文本在全文中的起止位置
+    full_text = ""
+    page_spans = []  # [(start, end, page_num), ...]
+    for page_info in pages:
+        start = len(full_text)
+        full_text += page_info["text"] + "\n\n"
+        end = len(full_text)
+        page_spans.append((start, end, page_info["page_num"]))
 
-    return all_chunks
+    # 对全文统一分块
+    raw_chunks = split_text(
+        text=full_text,
+        chunk_size=config.CHUNK_SIZE,
+        chunk_overlap=config.CHUNK_OVERLAP,
+        metadata={**metadata, "source_type": "local_paper"},
+    )
+
+    # 为每个 chunk 反查页码
+    offset = 0
+    for chunk in raw_chunks:
+        chunk_start = full_text.find(chunk["text"][:80], offset)
+        if chunk_start < 0:
+            chunk_start = offset
+        chunk_end = chunk_start + len(chunk["text"])
+        offset = chunk_start
+
+        chunk_pages = []
+        for span_start, span_end, page_num in page_spans:
+            if chunk_start < span_end and chunk_end > span_start:
+                chunk_pages.append(page_num)
+
+        if chunk_pages:
+            if len(chunk_pages) == 1:
+                chunk["metadata"]["page_num"] = chunk_pages[0]
+            else:
+                chunk["metadata"]["page_num"] = f"{chunk_pages[0]}-{chunk_pages[-1]}"
+        else:
+            chunk["metadata"]["page_num"] = "?"
+
+    return raw_chunks
 
 
 def process_papers_directory(directory: str = None) -> Dict[str, List[Dict]]:
