@@ -12,7 +12,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # ============================================================
 # Ollama 配置
 # ============================================================
-OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 
 # 主对话模型（用于问答和方案生成）
 # 双卡3090推荐: qwen2.5:32b
@@ -40,7 +40,7 @@ CHUNK_SIZE = 800              # 每个文本块的最大字符数
 CHUNK_OVERLAP = 200           # 相邻文本块的重叠字符数
 
 # ============================================================
-# 向量数据库配置
+# 旧 ChromaDB 配置（仅用于识别历史数据目录，不再作为运行后端）
 # ============================================================
 CHROMA_DB_DIR = os.path.join(BASE_DIR, "data", "chroma_db")
 CHROMA_COLLECTION_NAME = "research_papers"
@@ -56,6 +56,29 @@ PAPERS_DIR = os.path.join(BASE_DIR, "data", "papers")
 RETRIEVAL_TOP_K = 8           # 检索返回的最相关文本块数量
 RETRIEVAL_SCORE_THRESHOLD = 0.0  # 相似度阈值（低于此值的结果不返回）
 MAX_RAG_CONTEXT_CHARS = 8000  # 传入模型的参考资料字符上限，防止 top_k 过大挤爆上下文
+
+# ============================================================
+# RAG-Anything / LightRAG 配置（当前唯一 RAG 后端）
+# ============================================================
+LIGHTRAG_WORKING_DIR = os.path.join(BASE_DIR, "data", "lightrag_db")
+LIGHTRAG_OUTPUT_DIR = os.path.join(BASE_DIR, "data", "raganything_output")
+LIGHTRAG_LLM_MODEL = LLM_MODEL
+LIGHTRAG_EMBEDDING_MODEL = EMBEDDING_MODEL
+LIGHTRAG_VISION_MODEL = "qwen2.5vl:7b"
+LIGHTRAG_API_BASE = os.getenv("LIGHTRAG_API_BASE", f"{OLLAMA_BASE_URL.rstrip('/')}/v1")
+LIGHTRAG_API_KEY = "ollama"
+LIGHTRAG_EMBEDDING_DIM = 1024
+LIGHTRAG_EMBEDDING_MAX_TOKEN_SIZE = 8192
+RAGANYTHING_PARSER = "mineru"
+RAGANYTHING_PARSE_METHOD = "auto"
+RAGANYTHING_MINERU_BACKEND = "hybrid-auto-engine"  # MinerU 原生高精度多模态解析
+RAGANYTHING_MINERU_LANG = "en"
+RAGANYTHING_MINERU_FORMULA = True
+RAGANYTHING_MINERU_TABLE = True
+RAGANYTHING_DEFAULT_MODE = "hybrid"
+RAGANYTHING_ENABLE_IMAGE_PROCESSING = True
+RAGANYTHING_ENABLE_TABLE_PROCESSING = True
+RAGANYTHING_ENABLE_EQUATION_PROCESSING = True
 
 # ============================================================
 # 网络搜索配置

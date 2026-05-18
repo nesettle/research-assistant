@@ -14,12 +14,14 @@ output/
 projects/
 group-meeting-ppt/
 .agents/
+.claude/
+skills-lock.json
 
 *.log
 *-out.log
 *-err.log
+tmp_*.png
 
 .streamlit/secrets.toml
 .DS_Store
 Thumbs.db
-

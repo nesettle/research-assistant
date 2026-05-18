@@ -11,12 +11,12 @@ import streamlit as st
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import config
-from modules.paper_processor import process_paper, get_paper_list
-from modules.vector_store import VectorStore
+from modules.paper_processor import get_paper_list
+from modules.raganything_engine import RAGAnythingEngine
 from modules.rag_engine import RAGEngine
 from modules.experiment_planner import ExperimentPlanner
 
-APP_CODE_VERSION = 5
+APP_CODE_VERSION = 7
 
 # ============================================================
 # 页面配置
@@ -32,21 +32,19 @@ st.set_page_config(
 # 全局状态初始化
 # ============================================================
 @st.cache_resource
-def get_vector_store():
-    """全局单例：向量数据库"""
-    return VectorStore()
+def get_knowledge_backend(code_version: int = APP_CODE_VERSION):
+    """全局单例：RAG-Anything / LightRAG 后端"""
+    return RAGAnythingEngine()
 
 @st.cache_resource
 def get_rag_engine(code_version: int = APP_CODE_VERSION):
     """全局单例：RAG 引擎"""
-    vs = get_vector_store()
-    return RAGEngine(vector_store=vs)
+    return RAGEngine(backend=get_knowledge_backend())
 
 @st.cache_resource
 def get_experiment_planner(code_version: int = APP_CODE_VERSION):
     """全局单例：实验方案生成器"""
-    vs = get_vector_store()
-    return ExperimentPlanner(vector_store=vs)
+    return ExperimentPlanner(backend=get_knowledge_backend())
 
 # 初始化 session state
 if "chat_history" not in st.session_state:
@@ -55,6 +53,22 @@ if "current_plan" not in st.session_state:
     st.session_state.current_plan = ""
 if "plan_sources" not in st.session_state:
     st.session_state.plan_sources = []
+if "plan_raw_retrieval" not in st.session_state:
+    st.session_state.plan_raw_retrieval = None
+if "plan_native_sources" not in st.session_state:
+    st.session_state.plan_native_sources = []
+
+
+def show_retrieval_debug(raw_retrieval=None, native_sources=None, retrieval_mode=None):
+    """Show raw LightRAG/RAG-Anything data without replacing friendly citations."""
+    if retrieval_mode:
+        st.caption(f"LightRAG 检索模式：`{retrieval_mode}`")
+    if raw_retrieval:
+        with st.expander("🧩 LightRAG 原始检索结果"):
+            st.json(raw_retrieval)
+    if native_sources:
+        with st.expander("🧬 原生来源对象"):
+            st.json(native_sources)
 
 # ============================================================
 # 侧边栏导航
@@ -74,11 +88,12 @@ with st.sidebar:
     # 显示系统状态
     st.markdown("### ⚙️ 系统状态")
     try:
-        vs = get_vector_store()
-        stats = vs.get_stats()
-        st.success(f"📊 已索引 **{stats['total_papers']}** 篇论文, **{stats['total_chunks']}** 个文本块")
+        backend = get_knowledge_backend()
+        stats = backend.get_stats()
+        st.success(f"📊 已索引 **{stats['total_papers']}** 篇论文")
+        st.caption(f"后端: {stats['backend']}")
     except Exception as e:
-        st.error(f"向量数据库连接失败: {e}")
+        st.error(f"RAG-Anything 后端连接失败: {e}")
 
     st.markdown(f"🤖 模型: `{config.LLM_MODEL}`")
     st.markdown(f"🔗 Ollama: `{config.OLLAMA_BASE_URL}`")
@@ -92,7 +107,7 @@ with st.sidebar:
 # ============================================================
 if page == "📚 论文知识库":
     st.header("📚 论文知识库管理")
-    st.markdown("上传 PDF 论文，系统会自动解析并建立向量索引，供智能问答和实验方案生成使用。")
+    st.markdown("上传 PDF 论文，系统会通过 RAG-Anything / LightRAG 解析文档、构建知识图谱和检索索引。")
 
     col1, col2 = st.columns([2, 1])
 
@@ -107,7 +122,7 @@ if page == "📚 论文知识库":
 
         if uploaded_files:
             if st.button("📥 开始导入", type="primary"):
-                vs = get_vector_store()
+                backend = get_knowledge_backend()
                 progress_bar = st.progress(0)
                 status_text = st.empty()
 
@@ -122,9 +137,9 @@ if page == "📚 论文知识库":
 
                     # 处理论文
                     try:
-                        chunks = process_paper(save_path)
-                        added = vs.add_documents(chunks)
-                        status_text.text(f"✅ {uploaded_file.name}: {added} 个文本块已索引")
+                        result = backend.index_paper(save_path)
+                        elapsed = result.get("elapsed_seconds", 0)
+                        status_text.text(f"✅ {uploaded_file.name}: 已完成多模态索引，用时 {elapsed:.1f}s")
                     except Exception as e:
                         status_text.text(f"❌ {uploaded_file.name}: {e}")
 
@@ -136,10 +151,10 @@ if page == "📚 论文知识库":
     with col2:
         st.subheader("数据库统计")
         try:
-            vs = get_vector_store()
-            stats = vs.get_stats()
+            backend = get_knowledge_backend()
+            stats = backend.get_stats()
             st.metric("📄 论文数量", stats["total_papers"])
-            st.metric("📦 文本块数量", stats["total_chunks"])
+            st.metric("🧠 后端文件数", stats["total_nodes"])
         except Exception:
             st.warning("无法获取统计信息")
 
@@ -159,8 +174,8 @@ if page == "📚 论文知识库":
                 st.text(f"{paper['size_mb']}MB")
             with col_d:
                 if st.button("🗑️", key=f"del_{paper['file_name']}"):
-                    vs = get_vector_store()
-                    vs.delete_by_file(paper["file_name"])
+                    backend = get_knowledge_backend()
+                    backend.delete_document(paper["file_name"])
                     # 删除文件
                     file_path = os.path.join(config.PAPERS_DIR, paper["file_name"])
                     if os.path.exists(file_path):
@@ -175,8 +190,8 @@ if page == "📚 论文知识库":
     col_rebuild, col_clear = st.columns(2)
     with col_rebuild:
         if st.button("🔄 重建全部索引"):
-            vs = get_vector_store()
-            vs.clear_all()
+            backend = get_knowledge_backend()
+            backend.clear_all()
             papers_dir = config.PAPERS_DIR
             if os.path.exists(papers_dir):
                 pdf_files = [f for f in os.listdir(papers_dir) if f.lower().endswith(".pdf")]
@@ -184,18 +199,17 @@ if page == "📚 论文知识库":
                 for i, pdf_file in enumerate(pdf_files):
                     path = os.path.join(papers_dir, pdf_file)
                     try:
-                        chunks = process_paper(path)
-                        vs.add_documents(chunks)
-                    except Exception:
-                        pass
+                        backend.index_paper(path)
+                    except Exception as e:
+                        st.warning(f"{pdf_file} 索引失败: {e}")
                     progress.progress((i + 1) / max(len(pdf_files), 1))
                 st.success("索引重建完成！")
                 st.rerun()
 
     with col_clear:
         if st.button("⚠️ 清空数据库", type="secondary"):
-            vs = get_vector_store()
-            vs.clear_all()
+            backend = get_knowledge_backend()
+            backend.clear_all()
             st.warning("数据库已清空")
             st.rerun()
 
@@ -246,6 +260,13 @@ elif page == "💬 智能问答":
             paper_names,
         )
 
+        retrieval_mode = st.selectbox(
+            "LightRAG 检索模式",
+            ["hybrid", "local", "global", "naive"],
+            index=0,
+            help="hybrid 综合实体关系图和向量索引；local 偏局部实体邻域；global 偏全局关系；naive 更接近普通向量检索。",
+        )
+
     # 显示聊天历史
     for msg in st.session_state.chat_history:
         with st.chat_message(msg["role"]):
@@ -265,6 +286,11 @@ elif page == "💬 智能问答":
                     with st.expander("🌐 网络来源"):
                         for wr in msg["web_results"]:
                             st.markdown(f"- [{wr['title']}]({wr['url']})")
+                show_retrieval_debug(
+                    raw_retrieval=msg.get("raw_retrieval"),
+                    native_sources=msg.get("native_sources"),
+                    retrieval_mode=msg.get("retrieval_mode"),
+                )
 
     # 用户输入
     if prompt := st.chat_input("输入你的问题..."):
@@ -284,6 +310,9 @@ elif page == "💬 智能问答":
             full_thinking = ""
             sources = []
             web_results = []
+            raw_retrieval = None
+            native_sources = []
+            used_retrieval_mode = None
 
             filter_files = selected_papers if selected_papers else None
 
@@ -293,6 +322,7 @@ elif page == "💬 智能问答":
                     chat_history=st.session_state.chat_history[:-1],
                     source_mode=source_mode,
                     filter_files=filter_files,
+                    retrieval_mode=retrieval_mode,
                 ):
                     if event["type"] == "status":
                         status_placeholder.markdown(f"*{event['content']}*")
@@ -313,6 +343,12 @@ elif page == "💬 智能问答":
                             sources = event["sources"]
                         if event.get("web_results"):
                             web_results = event["web_results"]
+                        if event.get("raw_retrieval"):
+                            raw_retrieval = event["raw_retrieval"]
+                        if event.get("native_sources"):
+                            native_sources = event["native_sources"]
+                        if event.get("retrieval_mode"):
+                            used_retrieval_mode = event["retrieval_mode"]
             except Exception as e:
                 if full_response:
                     full_response += f"\n\n[生成中断：{e}]"
@@ -341,12 +377,20 @@ elif page == "💬 智能问答":
                 with st.expander("🌐 网络来源"):
                     for wr in web_results:
                         st.markdown(f"- [{wr.get('title', '')}]({wr.get('url', '')})")
+            show_retrieval_debug(
+                raw_retrieval=raw_retrieval,
+                native_sources=native_sources,
+                retrieval_mode=used_retrieval_mode,
+            )
 
         # 保存到历史
         st.session_state.chat_history.append({
             "role": "assistant",
             "content": full_response,
             "sources": sources,
+            "raw_retrieval": raw_retrieval,
+            "native_sources": native_sources,
+            "retrieval_mode": used_retrieval_mode,
             "web_results": web_results,
         })
 
@@ -402,6 +446,9 @@ elif page == "🧪 实验方案生成":
         full_thinking = ""
         sources = []
         web_results = []
+        raw_retrieval = None
+        native_sources = []
+        used_retrieval_mode = None
 
         filter_files = selected_papers if selected_papers else None
 
@@ -432,6 +479,12 @@ elif page == "🧪 实验方案生成":
                         sources = event["sources"]
                     if event.get("web_results"):
                         web_results = event["web_results"]
+                    if event.get("raw_retrieval"):
+                        raw_retrieval = event["raw_retrieval"]
+                    if event.get("native_sources"):
+                        native_sources = event["native_sources"]
+                    if event.get("retrieval_mode"):
+                        used_retrieval_mode = event["retrieval_mode"]
         except Exception as e:
             if full_plan:
                 full_plan += f"\n\n[生成中断：{e}]"
@@ -450,6 +503,8 @@ elif page == "🧪 实验方案生成":
         # 保存方案到 session state
         st.session_state.current_plan = full_plan
         st.session_state.plan_sources = sources
+        st.session_state.plan_raw_retrieval = raw_retrieval
+        st.session_state.plan_native_sources = native_sources
 
         # 显示参考来源
         if sources:
@@ -463,10 +518,19 @@ elif page == "🧪 实验方案生成":
             with st.expander("🌐 网络来源"):
                 for wr in web_results:
                     st.markdown(f"- [{wr.get('title', '')}]({wr.get('url', '')})")
+        show_retrieval_debug(
+            raw_retrieval=raw_retrieval,
+            native_sources=native_sources,
+            retrieval_mode=used_retrieval_mode,
+        )
 
     # 方案优化和导出
     if st.session_state.current_plan:
         st.markdown("---")
+        show_retrieval_debug(
+            raw_retrieval=st.session_state.get("plan_raw_retrieval"),
+            native_sources=st.session_state.get("plan_native_sources"),
+        )
         st.subheader("✏️ 优化方案")
 
         feedback = st.text_area(

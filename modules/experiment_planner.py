@@ -7,17 +7,17 @@ from typing import List, Dict, Optional
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from modules.vector_store import VectorStore
 from modules.web_search import web_search, scholar_search
 from modules.ollama_client import OllamaRawChat
+from modules.raganything_engine import RAGAnythingEngine
 import config
 
 
 class ExperimentPlanner:
     """实验方案生成器"""
 
-    def __init__(self, vector_store: VectorStore = None):
-        self.vector_store = vector_store or VectorStore()
+    def __init__(self, backend: RAGAnythingEngine = None):
+        self.backend = backend or RAGAnythingEngine()
 
         self.llm = OllamaRawChat(
             model=config.LLM_MODEL,
@@ -60,24 +60,20 @@ class ExperimentPlanner:
         """
         paper_sources = []
         web_results = []
+        raw_retrieval = None
+        native_sources = []
+        retrieval_mode = config.RAGANYTHING_DEFAULT_MODE
 
         # 1. 检索本地论文
         if use_local_papers:
-            filter_dict = None
-            if filter_files and len(filter_files) == 1:
-                filter_dict = {"file_name": filter_files[0]}
-
-            paper_sources = self.vector_store.search(
-                query=topic,
-                top_k=config.RETRIEVAL_TOP_K,
-                filter_dict=filter_dict,
+            result = self.backend.query(
+                question=topic,
+                mode=retrieval_mode,
+                filter_files=filter_files,
             )
-
-            if filter_files and len(filter_files) > 1:
-                paper_sources = [
-                    s for s in paper_sources
-                    if s["metadata"].get("file_name") in filter_files
-                ]
+            paper_sources = result.sources
+            raw_retrieval = result.raw_retrieval
+            native_sources = result.native_sources
 
         # 2. 网络学术搜索
         if use_web_search:
@@ -110,6 +106,9 @@ class ExperimentPlanner:
         return {
             "plan": plan,
             "sources": paper_sources,
+            "raw_retrieval": raw_retrieval,
+            "native_sources": native_sources,
+            "retrieval_mode": retrieval_mode,
             "web_results": web_results,
         }
 
@@ -129,25 +128,22 @@ class ExperimentPlanner:
         """
         paper_sources = []
         web_results = []
+        raw_retrieval = None
+        native_sources = []
+        retrieval_mode = config.RAGANYTHING_DEFAULT_MODE
 
         # 1. 检索
         if use_local_papers:
-            yield {"type": "status", "content": "📚 正在检索相关论文..."}
-            filter_dict = None
-            if filter_files and len(filter_files) == 1:
-                filter_dict = {"file_name": filter_files[0]}
-
-            paper_sources = self.vector_store.search(
-                query=topic,
-                top_k=config.RETRIEVAL_TOP_K,
-                filter_dict=filter_dict,
+            yield {"type": "status", "content": f"📚 正在使用 LightRAG {retrieval_mode} 模式检索相关论文..."}
+            result = self.backend.query(
+                question=topic,
+                mode=retrieval_mode,
+                filter_files=filter_files,
             )
-            if filter_files and len(filter_files) > 1:
-                paper_sources = [
-                    s for s in paper_sources
-                    if s["metadata"].get("file_name") in filter_files
-                ]
-            yield {"type": "status", "content": f"📚 找到 {len(paper_sources)} 个相关论文片段"}
+            paper_sources = result.sources
+            raw_retrieval = result.raw_retrieval
+            native_sources = result.native_sources
+            yield {"type": "status", "content": f"📚 找到 {len(paper_sources)} 条论文来源"}
 
         if use_web_search:
             yield {"type": "status", "content": "🌐 正在搜索学术文献..."}
@@ -184,6 +180,9 @@ class ExperimentPlanner:
         yield {
             "type": "done",
             "sources": paper_sources,
+            "raw_retrieval": raw_retrieval,
+            "native_sources": native_sources,
+            "retrieval_mode": retrieval_mode,
             "web_results": web_results,
         }
 

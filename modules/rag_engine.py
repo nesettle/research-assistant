@@ -1,31 +1,24 @@
 """
-RAG（检索增强生成）引擎
-从向量数据库检索相关论文片段，结合用户问题生成回答
+RAG question-answering engine.
+
+The local knowledge backend is RAG-Anything / LightRAG only. ChromaDB is not
+used in this runtime path.
 """
-import os
-from typing import List, Dict, Optional
+from typing import Dict, List
 
-from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
-from modules.vector_store import VectorStore
-from modules.web_search import web_search
-from modules.ollama_client import OllamaRawChat
 import config
+from modules.ollama_client import OllamaRawChat
+from modules.raganything_engine import RAGAnythingEngine
+from modules.web_search import web_search
 
 
 class RAGEngine:
-    """RAG 检索增强生成引擎"""
+    """RAG-Anything / LightRAG backed QA engine."""
 
-    def __init__(self, vector_store: VectorStore = None):
-        """
-        初始化 RAG 引擎
-
-        Args:
-            vector_store: 向量数据库实例，为 None 则自动创建
-        """
-        self.vector_store = vector_store or VectorStore()
-
-        # 初始化 LLM
+    def __init__(self, backend: RAGAnythingEngine = None):
+        self.backend = backend or RAGAnythingEngine()
         self.llm = OllamaRawChat(
             model=config.LLM_MODEL,
             base_url=config.OLLAMA_BASE_URL,
@@ -37,8 +30,6 @@ class RAGEngine:
             timeout=config.LLM_REQUEST_TIMEOUT,
             allow_thinking=config.LLM_ALLOW_THINKING,
         )
-
-        # 加载 RAG 提示词模板
         self.rag_prompt_template = self._load_prompt("rag_prompt.txt")
 
     def chat(
@@ -47,73 +38,53 @@ class RAGEngine:
         chat_history: List[Dict] = None,
         source_mode: str = "both",
         filter_files: List[str] = None,
+        retrieval_mode: str = None,
     ) -> Dict:
-        """
-        RAG 增强的智能问答
-
-        Args:
-            question: 用户问题
-            chat_history: 对话历史 [{"role": "user"/"assistant", "content": "..."}, ...]
-            source_mode: 数据源模式
-                - "papers": 仅本地论文
-                - "web": 仅网络搜索
-                - "both": 两者结合
-            filter_files: 只检索指定论文文件 ["paper1.pdf", ...]
-
-        Returns:
-            {
-                "answer": "回答文本",
-                "sources": [{"text": "...", "source": "...", "score": 0.9}, ...],
-                "web_results": [{"title": "...", "url": "...", "snippet": "..."}, ...],
-            }
-        """
-        if chat_history is None:
-            chat_history = []
-
+        chat_history = chat_history or []
         paper_sources = []
         web_results = []
+        raw_retrieval = None
+        native_sources = []
+        retrieval_mode = retrieval_mode or config.RAGANYTHING_DEFAULT_MODE
 
-        # 1. 检索本地论文
         if source_mode in ("papers", "both"):
-            filter_dict = None
-            if filter_files and len(filter_files) == 1:
-                filter_dict = {"file_name": filter_files[0]}
-
-            paper_sources = self.vector_store.search(
-                query=question,
-                top_k=config.RETRIEVAL_TOP_K,
-                filter_dict=filter_dict,
+            result = self.backend.query(
+                question=question,
+                mode=retrieval_mode,
+                filter_files=filter_files,
             )
+            paper_sources = result.sources
+            raw_retrieval = result.raw_retrieval
+            native_sources = result.native_sources
+            if source_mode == "papers":
+                return {
+                    "answer": result.answer,
+                    "sources": paper_sources,
+                    "raw_retrieval": raw_retrieval,
+                    "native_sources": native_sources,
+                    "retrieval_mode": result.retrieval_mode,
+                    "web_results": [],
+                }
 
-            # 如果指定了多个文件过滤，在结果中过滤
-            if filter_files and len(filter_files) > 1:
-                paper_sources = [
-                    s for s in paper_sources
-                    if s["metadata"].get("file_name") in filter_files
-                ]
-
-        # 2. 网络搜索
         if source_mode in ("web", "both"):
             try:
                 web_results = web_search(question, max_results=config.WEB_SEARCH_MAX_RESULTS)
-            except Exception as e:
-                web_results = [{"title": "搜索失败", "snippet": str(e), "url": ""}]
+            except Exception as exc:
+                web_results = [{"title": "搜索失败", "snippet": str(exc), "url": ""}]
 
-        # 3. 组装 prompt
         context = self._build_context(paper_sources, web_results)
-
-        # 4. 构建消息列表
         messages = self._build_messages(question, context, chat_history)
-
-        # 5. 调用 LLM
         try:
             answer = self.llm.invoke(messages)
-        except Exception as e:
-            answer = f"回答生成失败：{e}"
+        except Exception as exc:
+            answer = f"回答生成失败：{exc}"
 
         return {
             "answer": answer,
             "sources": paper_sources,
+            "raw_retrieval": raw_retrieval,
+            "native_sources": native_sources,
+            "retrieval_mode": retrieval_mode,
             "web_results": web_results,
         }
 
@@ -122,33 +93,23 @@ class RAGEngine:
         question: str,
         source_mode: str = "both",
         filter_files: List[str] = None,
+        retrieval_mode: str = None,
     ) -> Dict:
-        """检索本地论文和网络结果，但不调用 LLM。"""
         paper_sources = []
         web_results = []
 
         if source_mode in ("papers", "both"):
-            filter_dict = None
-            if filter_files and len(filter_files) == 1:
-                filter_dict = {"file_name": filter_files[0]}
-
-            paper_sources = self.vector_store.search(
-                query=question,
-                top_k=config.RETRIEVAL_TOP_K,
-                filter_dict=filter_dict,
+            paper_sources = self.backend.retrieve(
+                question=question,
+                mode=retrieval_mode or config.RAGANYTHING_DEFAULT_MODE,
+                filter_files=filter_files,
             )
-
-            if filter_files and len(filter_files) > 1:
-                paper_sources = [
-                    s for s in paper_sources
-                    if s["metadata"].get("file_name") in filter_files
-                ]
 
         if source_mode in ("web", "both"):
             try:
                 web_results = web_search(question, max_results=config.WEB_SEARCH_MAX_RESULTS)
-            except Exception as e:
-                web_results = [{"title": "搜索失败", "snippet": str(e), "url": ""}]
+            except Exception as exc:
+                web_results = [{"title": "搜索失败", "snippet": str(exc), "url": ""}]
 
         return {"sources": paper_sources, "web_results": web_results}
 
@@ -159,9 +120,7 @@ class RAGEngine:
         web_results: List[Dict],
         chat_history: List[Dict] = None,
     ) -> str:
-        """基于已检索结果生成回答。"""
-        if chat_history is None:
-            chat_history = []
+        chat_history = chat_history or []
         context = self._build_context(paper_sources, web_results)
         messages = self._build_messages(question, context, chat_history)
         return self.llm.invoke(messages)
@@ -172,76 +131,74 @@ class RAGEngine:
         chat_history: List[Dict] = None,
         source_mode: str = "both",
         filter_files: List[str] = None,
+        retrieval_mode: str = None,
     ):
-        """
-        流式版本的 RAG 问答（用于 Streamlit 实时显示）
-
-        Yields:
-            每次 yield 一个字典:
-            - {"type": "status", "content": "正在检索..."} 状态更新
-            - {"type": "token", "content": "..."} LLM 输出的 token
-            - {"type": "done", "sources": [...], "web_results": [...]} 完成
-        """
-        if chat_history is None:
-            chat_history = []
-
+        chat_history = chat_history or []
         paper_sources = []
         web_results = []
+        raw_retrieval = None
+        native_sources = []
+        retrieval_mode = retrieval_mode or config.RAGANYTHING_DEFAULT_MODE
 
-        # 1. 检索本地论文
         if source_mode in ("papers", "both"):
-            yield {"type": "status", "content": "📚 正在检索本地论文..."}
+            yield {"type": "status", "content": f"📚 正在使用 LightRAG {retrieval_mode} 模式检索本地论文..."}
+            try:
+                result = self.backend.query(
+                    question=question,
+                    mode=retrieval_mode,
+                    filter_files=filter_files,
+                )
+                paper_sources = result.sources
+                raw_retrieval = result.raw_retrieval
+                native_sources = result.native_sources
+                yield {"type": "status", "content": f"📚 LightRAG 返回 {len(paper_sources)} 条来源"}
+                if source_mode == "papers":
+                    for chunk in self._chunk_text(result.answer):
+                        yield {"type": "token", "content": chunk}
+                    yield {
+                        "type": "done",
+                        "sources": paper_sources,
+                        "raw_retrieval": raw_retrieval,
+                        "native_sources": native_sources,
+                        "retrieval_mode": result.retrieval_mode,
+                        "web_results": [],
+                    }
+                    return
+            except Exception as exc:
+                yield {"type": "token", "content": f"\n\n[LightRAG 检索/生成失败：{exc}]"}
+                yield {"type": "done", "sources": [], "web_results": []}
+                return
 
-            filter_dict = None
-            if filter_files and len(filter_files) == 1:
-                filter_dict = {"file_name": filter_files[0]}
-
-            paper_sources = self.vector_store.search(
-                query=question,
-                top_k=config.RETRIEVAL_TOP_K,
-                filter_dict=filter_dict,
-            )
-
-            if filter_files and len(filter_files) > 1:
-                paper_sources = [
-                    s for s in paper_sources
-                    if s["metadata"].get("file_name") in filter_files
-                ]
-
-            yield {"type": "status", "content": f"📚 找到 {len(paper_sources)} 个相关片段"}
-
-        # 2. 网络搜索
         if source_mode in ("web", "both"):
             yield {"type": "status", "content": "🌐 正在搜索网络..."}
             try:
                 web_results = web_search(question, max_results=config.WEB_SEARCH_MAX_RESULTS)
                 yield {"type": "status", "content": f"🌐 找到 {len(web_results)} 条搜索结果"}
-            except Exception as e:
+            except Exception as exc:
                 web_results = []
-                yield {"type": "status", "content": f"🌐 网络搜索失败: {e}"}
+                yield {"type": "status", "content": f"🌐 网络搜索失败: {exc}"}
 
-        # 3. 组装 prompt
         context = self._build_context(paper_sources, web_results)
         messages = self._build_messages(question, context, chat_history)
 
-        # 4. 流式调用 LLM
-        yield {"type": "status", "content": "🤔 正在思考..."}
-
+        yield {"type": "status", "content": "🤔 正在生成回答..."}
         try:
             for event in self.llm.invoke_stream(messages):
                 yield event
-        except Exception as e:
-            yield {"type": "token", "content": f"\n\n[回答生成失败：{e}]"}
+        except Exception as exc:
+            yield {"type": "token", "content": f"\n\n[回答生成失败：{exc}]"}
             yield {"type": "done"}
 
         yield {
             "type": "done",
             "sources": paper_sources,
+            "raw_retrieval": raw_retrieval,
+            "native_sources": native_sources,
+            "retrieval_mode": retrieval_mode,
             "web_results": web_results,
         }
 
     def _build_context(self, paper_sources: list, web_results: list) -> str:
-        """将检索到的论文片段和网络结果组装为上下文文本"""
         parts = []
         used_chars = 0
         max_chars = config.MAX_RAG_CONTEXT_CHARS
@@ -260,15 +217,14 @@ class RAGEngine:
             return used_chars < max_chars
 
         if paper_sources:
-            add_part("=== 本地论文参考 ===")
+            add_part("=== 本地论文参考（RAG-Anything / LightRAG）===")
             for i, src in enumerate(paper_sources, 1):
-                meta = src["metadata"]
+                meta = src.get("metadata", {})
                 title = meta.get("title", "未知论文")
                 page = meta.get("page_num", "?")
                 score = src.get("score", 0)
-                if not add_part(
-                    f"[论文{i}] 《{title}》第{page}页 (相关度: {score})\n{src['text']}"
-                ):
+                text = src.get("text", "")
+                if not add_part(f"[论文{i}] 《{title}》第{page}页 (相关度: {score})\n{text}"):
                     break
 
         if web_results:
@@ -283,25 +239,12 @@ class RAGEngine:
 
         return "\n\n".join(parts) if parts else "（未找到相关参考资料）"
 
-    def _build_messages(
-        self,
-        question: str,
-        context: str,
-        chat_history: list,
-    ) -> list:
-        """构建发送给 LLM 的消息列表"""
+    def _build_messages(self, question: str, context: str, chat_history: list) -> list:
         system_prompt = self.rag_prompt_template.format(context=context)
-
         messages = [SystemMessage(content=system_prompt)]
 
-        # 添加对话历史（最近 N 轮，并按字符预算裁剪）
-        max_history = config.MAX_CHAT_HISTORY * 2  # 每轮2条消息
-        recent_history = chat_history[-max_history:] if chat_history else []
-        recent_history = self._trim_history_by_chars(
-            recent_history,
-            max_chars=config.MAX_CHAT_HISTORY_CHARS,
-        )
-
+        recent_history = chat_history[-config.MAX_CHAT_HISTORY * 2:] if chat_history else []
+        recent_history = self._trim_history_by_chars(recent_history, config.MAX_CHAT_HISTORY_CHARS)
         for msg in recent_history:
             if msg["role"] == "user":
                 messages.append(HumanMessage(content=msg["content"]))
@@ -309,14 +252,11 @@ class RAGEngine:
                 messages.append(AIMessage(content=msg["content"]))
 
         messages.append(HumanMessage(content=question))
-
         return messages
 
     def _trim_history_by_chars(self, chat_history: list, max_chars: int) -> list:
-        """保留最近历史，避免旧回答把 prompt 撑得过大。"""
         if not chat_history or max_chars <= 0:
             return []
-
         trimmed = []
         used = 0
         for msg in reversed(chat_history):
@@ -330,28 +270,22 @@ class RAGEngine:
                 content = content[-remaining:]
             trimmed.append({**msg, "content": content})
             used += len(content)
-
         return list(reversed(trimmed))
 
-    def _extract_reasoning_content(self, response) -> str:
-        """兼容部分模型把内容放在 reasoning 字段而非 content 的情况。"""
-        additional = getattr(response, "additional_kwargs", {}) or {}
-        reasoning = additional.get("reasoning_content") or additional.get("reasoning")
-        if isinstance(reasoning, str):
-            return reasoning
-        return ""
+    def _chunk_text(self, text: str, chunk_size: int = 80):
+        for i in range(0, len(text or ""), chunk_size):
+            yield text[i:i + chunk_size]
 
     def _load_prompt(self, filename: str) -> str:
-        """加载提示词模板文件"""
+        import os
+
         prompt_path = os.path.join(config.BASE_DIR, "prompts", filename)
         if os.path.exists(prompt_path):
             with open(prompt_path, "r", encoding="utf-8") as f:
                 return f.read()
-        else:
-            # 默认提示词
-            return (
-                "你是一个专业的科研助手，擅长材料科学和化学领域。\n"
-                "请基于以下参考资料回答用户的问题。如果参考资料中有相关信息，请引用具体来源。\n"
-                "如果参考资料不足以回答问题，请基于你的知识回答，但要说明哪些是来自参考资料，哪些是你的推断。\n\n"
-                "参考资料：\n{context}"
-            )
+        return (
+            "你是一个专业的科研助手，擅长材料科学和化学领域。\n"
+            "请基于以下参考资料回答用户的问题。如果参考资料中有相关信息，请引用具体来源。\n"
+            "如果参考资料不足以回答问题，请基于你的知识回答，但要说明哪些是来自参考资料，哪些是你的推断。\n\n"
+            "参考资料：\n{context}"
+        )
